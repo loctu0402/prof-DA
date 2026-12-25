@@ -4,6 +4,16 @@ All notable changes to `prof-DA` plugin (formerly `prof-data-analyst` through v3
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.25.2] - 2026-12-25
+
+### Changed
+- **`hooks/session_start_dispatch.py`**: the session text now says which requests the plugin covers and which
+  it does not, such as editing code, tooling, notes or configuration. It replaces the rule to route at a 1%
+  chance of a match, and the user's own instructions about when to use skills come first. The mode map is
+  unchanged.
+- **`hooks/da_intent_detector.py`**: the note on a prompt suggests the likely mode and asks for a check against
+  the request, instead of ordering the skill before any answer. The keyword list and matching are unchanged.
+
 ## [3.25.0] - 2026-10-30
 
 ### Added

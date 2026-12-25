@@ -19,9 +19,9 @@ import sys
 from pathlib import Path
 
 PROTOCOL = """<prof-DA-dispatch>
-prof-DA plugin is installed. It is the standing entry point for ALL data-analyst-shaped work in this session.
+The prof-DA plugin is installed. It covers data-analyst work: pulling numbers, SQL, metrics, analysis, forecasting, reports, dashboards, pipelines and data quality.
 
-THE RULE: if there is even a 1% chance the user's request involves data, numbers, metrics, SQL, analysis, prediction / forecasting, reporting, dashboards, pipelines, or data quality -> invoke Skill(prof-DA:da) BEFORE responding (it confirms scope + detail level cheaply, then routes). Do NOT hand-answer DA work without it. An explicit /prof-DA:<mode> call skips the router.
+When a request is that kind of work, start with Skill(prof-DA:da). It confirms scope and detail level, then routes. If the mode is obvious, call /prof-DA:<mode> directly. Requests that are not about the user's data, such as editing code, tooling, notes or configuration, do not need it. A follow-up inside work already routed does not need it again. The user's own instructions about when to use skills come first.
 
 Mode map (what fires where):
 - frame     -- kickoff / scope project / "metric nao phu hop" / khong biet bat dau tu dau
@@ -37,13 +37,12 @@ Mode map (what fires where):
 - fix       -- pipeline loi / so sai / missing data / patch report
 - workspace -- don dep / scaffold / index workspace
 
-Rationalizations that mean a trigger is about to be MISSED (stop and invoke prof-DA:da):
-- "This is just a lookup / quick question" -> questions about data ARE DA work.
-- "I'll search the workspace for a template / example first" -> the skill knows where templates live; invoke first.
-- "The user didn't say analyze / report" -> conversational Vietnamese counts ("cho minh so lieu", "co san template du doan khong").
-- "I can answer from general knowledge" -> prof-DA grounds answers in the user's real context (memory/ + .index/).
+Easy to miss:
+- A short request for a number is data work, also in conversational Vietnamese ("cho minh so lieu", "co san template du doan khong").
+- The skill knows where report templates and past examples live, so start there before searching the workspace.
+- prof-DA answers from the user's own context (memory/ and .index/), which general knowledge does not have.
 
-When a [prof-DA dispatch] note is attached to a user prompt, treat it as a hard routing signal, not a suggestion.
+A [prof-DA dispatch] note on a prompt means a keyword matched. Check it against what the user asked, then route if it fits.
 </prof-DA-dispatch>"""
 
 
