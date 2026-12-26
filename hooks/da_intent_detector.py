@@ -8,7 +8,7 @@ stripped, so "du doan" and "dự đoán" both match), scans for DA-intent signal
 by mode, and injects a routing nudge naming the matched keywords + likely mode.
 
 Layer 1/2 is session_start_dispatch.py (SessionStart) - the standing protocol that
-tells the agent to treat this nudge as a hard signal.
+tells the agent to check this nudge against the request, then route if it fits.
 
 It only ADDS context (never blocks). Fail-open: any error -> add nothing. Silent when
 the prompt is a slash command, mentions prof-DA explicitly, or matches nothing.
@@ -121,11 +121,9 @@ def main() -> int:
             "[prof-DA dispatch] DA-intent keywords detected in this prompt: "
             + ", ".join(matched[:6])
             + ". Likely mode: " + " / ".join(top_modes)
-            + ". Invoke Skill(prof-DA:da) - or /prof-DA:" + top_modes[0]
-            + " directly if the mode is obvious - BEFORE answering. Do not hand-answer "
-            "DA work without the skill. Skip only if the user explicitly declined "
-            "prof-DA or the match is clearly incidental (e.g. the prompt is about "
-            "code/tooling, not the user's data)."
+            + ". If the request is about the user's data, start with Skill(prof-DA:da), or "
+            "/prof-DA:" + top_modes[0] + " if the mode is obvious. Skip it when the match is "
+            "incidental (the prompt is about code, tooling or notes) or the user declined prof-DA."
         )
         print(json.dumps({
             "hookSpecificOutput": {
